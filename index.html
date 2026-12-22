@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PhaseLab • Signal workbench</title>
+<link rel="stylesheet" href="style.css">
+<header><div class="brand"><svg width="38" height="38" viewBox="0 0 38 38"><rect width="38" height="38" rx="10" fill="#abf5ce"/><path d="M5 19H11L15 8L21 30L26 15L29 19H33" fill="none" stroke="#0b191b" stroke-width="2.5" stroke-linejoin="round"/></svg>PhaseLab</div>
+<span class="meta">DSP WORKBENCH &nbsp; / &nbsp; 01</span><button id="save">↓ &nbsp; Export WAV</button></header>
+<main>
+<section class="bar"><h1>Signal analyzer</h1><select aria-label="Signal preset" id="preset"><option>Harmonic stack</option><option>Beat frequencies</option><option>Noisy carrier</option><option>Filter isolation</option></select><button id="reset">↺ &nbsp; Reset</button></section>
+<div class="layout">
+<aside><h2>Signal generator</h2><div id="knobs"></div>
+<h2>Output filter</h2><select id="mode" aria-label="Filter type"><option>Low pass</option><option>High pass</option><option>Bypass</option></select><div id="filter"></div>
+<button id="play">▶ &nbsp; Listen to output</button></aside>
+<article>
+<section class="stats"><div>Dominant tone<b id="peak"></b></div><div>Output RMS<b id="rms"></b></div><div>Peak amplitude<b id="max"></b></div><div>Bin width<b>4 <small>Hz</small></b></div></section>
+<section class="plot"><h2>Waveform <span class="legend">● Input &nbsp; <em>● Output</em></span></h2><canvas id="scope" aria-label="Input and output samples over time"></canvas></section>
+<section class="plot"><h2>Frequency spectrum · dB <span class="legend">HANN &nbsp; / &nbsp; 4096 FFT</span></h2><canvas id="fft" aria-label="Output amplitude by frequency in decibels"></canvas></section>
+</article></div>
+<footer>MONO &nbsp; / &nbsp; 16,384 Hz &nbsp; / &nbsp; 16-BIT WAV <span>Move over a plot to inspect samples</span></footer>
+</main>
+<script src="dsp.js"></script><script src="app.js"></script>
+</html>

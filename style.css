@@ -1,0 +1,35 @@
+*{box-sizing:border-box}
+body{background:#0b1016;color:#edf4f7;font:15px system-ui;margin:0;--mint:#a6f4cf;--line:#29333f}
+header,.bar,h2,footer,label,.brand{display:flex;align-items:center;gap:14px}
+header{padding:17px max(5%,(100% - 1200px)/2);border-bottom:1px solid var(--line)}
+.brand{font-size:23px;font-weight:700;letter-spacing:-1px;gap:10px}
+.meta,footer,.legend,output,small{font:12px monospace;color:#9daebb}
+.meta{letter-spacing:1px;margin-left:16px}
+button,select{cursor:pointer;color:inherit;background:#1a232e;border:1px solid #364151;border-radius:8px;padding:10px 15px;font:500 14px system-ui}
+button:hover,select:hover{border-color:var(--mint)}
+header button,.bar select,.legend,footer span,output{margin-left:auto}
+main{width:min(90%,1200px);margin:auto}
+h1{font-size:30px;letter-spacing:-1px;margin:24px 0}
+.layout{display:grid;grid-template-columns:290px 1fr;gap:18px}
+aside,.plot,.stats{border:1px solid var(--line);background:#121a23;border-radius:14px;padding:20px}
+article{display:grid;gap:16px;min-width:0;grid-template-rows:auto 1fr 1fr}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);color:#a8b8c9;font-size:13px}
+.stats div+div{border-left:1px solid var(--line);padding-left:20px}
+b{display:block;color:white;font-size:24px;margin-top:6px;font-weight:550;font-variant-numeric:tabular-nums}
+b#peak,em,output{color:var(--mint);font-style:normal}
+h2{font-size:16px;margin:0 0 16px;font-weight:600}
+aside h2:nth-of-type(2){border-top:1px solid var(--line);padding-top:18px}
+aside select,aside button{width:100%}
+label{font-size:13px;color:#ced8e5;margin:14px 0 6px}
+input{width:100%;height:5px;margin:5px 0 12px;accent-color:var(--mint);cursor:pointer}
+#play{background:var(--mint);color:#10241f;font-weight:650;margin-top:15px}
+.plot{min-width:0;display:flex;flex-direction:column}
+canvas{width:100%;height:180px;flex:1;cursor:crosshair}
+.legend{color:#9eaefa}
+footer{padding:18px 0 28px}
+@media(max-width:850px){
+.layout{grid-template-columns:1fr}aside{order:2}.meta,footer span{display:none}
+.bar{flex-wrap:wrap;margin-bottom:14px}h1{width:100%;margin-bottom:0}.bar select{margin:0}
+.stats{grid-template-columns:1fr 1fr;gap:12px}.stats div:nth-child(3){border:none;padding:0}
+.legend{font-size:10px}.plot{padding:12px}h2{font-size:14px}article{display:flex;flex-direction:column}canvas{flex:none}
+}
